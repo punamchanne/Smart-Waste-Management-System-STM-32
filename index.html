@@ -3,7 +3,8 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>EcoBin - Smart Waste Management System</title>
     <link rel="stylesheet" href="style.css">
     <!-- Google Fonts for modern typography -->
@@ -113,7 +114,7 @@
                         <div class="arrow"><i class="fas fa-arrow-right"></i></div>
                         <div class="step">
                             <div class="step-icon"><i class="fas fa-microchip"></i></div>
-                            <h3>ESP32</h3>
+                            <h3>STM32</h3>
                             <p>Processes data and sends via WiFi.</p>
                         </div>
                         <div class="arrow"><i class="fas fa-arrow-right"></i></div>
@@ -140,8 +141,7 @@
                         <p>This Smart Waste Management System is designed to tackle the growing problem of urban waste.
                             By leveraging IoT and AI, we aim to create cleaner, more efficient smart cities.</p>
                         <div class="team-placeholder">
-                            <p>Developed by: <strong>Student Team Name</strong></p>
-                            <p>Guided by: <strong>Professor Name</strong></p>
+
                         </div>
                     </div>
                 </div>
@@ -234,19 +234,26 @@
         <div id="dashboard-view" class="view hidden">
             <div class="dashboard-layout">
                 <!-- Sidebar -->
-                <aside class="sidebar" id="sidebar">
-                    <div class="sidebar-header">
-                        <i class="fas fa-recycle"></i> <span>EcoBin System</span>
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-brand">
+                    <div class="brand-logo"><i class="fas fa-leaf"></i></div>
+                    <div class="brand-info">
+                        <h2>EcoBin Pro</h2>
+                        <span style="font-size: 0.75rem; color: #10B981; font-weight: 600;">SMART STM32 HUB</span>
                     </div>
-                    <ul class="sidebar-menu">
-                        <li class="active"><a href="#" onclick="showDashboardSection('overview')"><i
+                </div>
+                <nav class="sidebar-menu">
+                    <ul>
+    <li class="active"><a href="#" onclick="showDashboardSection('overview')"><i
                                     class="fas fa-th-large"></i> Overview</a></li>
+                        <li><a href="#" onclick="showDashboardSection('add-bin')"><i class="fas fa-plus-circle"></i>
+                                Add Bin</a></li>
                         <li><a href="#" onclick="showDashboardSection('bins')"><i class="fas fa-dumpster"></i> Bin
                                 Status</a></li>
+                        <li><a href="#" onclick="showDashboardSection('alerts')"><i class="fas fa-bell"></i>
+                                Alerts</a></li>
                         <li><a href="#" onclick="showDashboardSection('analytics')"><i class="fas fa-chart-bar"></i>
                                 Analytics</a></li>
-                        <li><a href="#" onclick="showDashboardSection('settings')"><i class="fas fa-cog"></i>
-                                Settings</a></li>
                     </ul>
                     <div class="sidebar-footer">
                         <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
@@ -258,12 +265,25 @@
                 <div class="dashboard-main">
                     <!-- Top Header -->
                     <header class="dashboard-header">
-                        <button class="mobile-menu-btn" id="sidebar-toggle-btn" onclick="toggleSidebar()" style="display:inline-block;margin-right:8px;"><i class="fas fa-bars"></i></button>
+                        <button class="mobile-menu-btn" id="sidebar-toggle-btn" onclick="toggleSidebar()"
+                            style="display:inline-block;margin-right:8px;"><i class="fas fa-bars"></i></button>
                         <div class="header-title">
                             <h2 id="page-title">Overview</h2>
                         </div>
                         <div class="header-actions">
-                            <button class="icon-btn"><i class="fas fa-bell"></i><span class="badge">3</span></button>
+                            <div class="notification-wrapper">
+                                <button class="icon-btn" onclick="toggleNotifications()"><i
+                                        class="fas fa-bell"></i><span class="badge" id="alert-count">0</span></button>
+                                <div class="notifications-dropdown" id="notifications-dropdown">
+                                    <div class="dropdown-header">
+                                        <h3>System Alerts</h3>
+                                        <button onclick="clearNotifications()">Clear All</button>
+                                    </div>
+                                    <div class="notifications-list" id="notifications-list">
+                                        <div class="notification-empty">No active alerts</div>
+                                    </div>
+                                </div>
+                            </div>
                             <div class="user-profile">
                                 <img src="https://ui-avatars.com/api/?name=User&background=10B981&color=fff" alt="User">
                                 <span>User</span>
@@ -309,36 +329,63 @@
                             </div>
 
                             <!-- Input Simulation / Quick Actions -->
-                            <h3 class="section-subtitle">Quick Actions</h3>
+                            <h3 class="section-subtitle">Hub Operations</h3>
                             <div class="action-cards-grid">
                                 <div class="dashboard-action-card card-warning" onclick="simulateInput('report')">
-                                    <div class="action-card-icon"><i class="fas fa-exclamation-circle"></i></div>
+                                    <div class="action-card-icon"><i class="fas fa-tools"></i></div>
                                     <div class="action-card-text">
-                                        <h4>Report Issue</h4>
-                                        <p>Flag overflowing or damaged bins</p>
+                                        <h4>Maintenance</h4>
+                                        <p>Log STM32 sensor issues</p>
                                     </div>
                                 </div>
-                                <div class="dashboard-action-card card-info" onclick="simulateInput('locate')">
-                                    <div class="action-card-icon"><i class="fas fa-search-location"></i></div>
+                                <div class="dashboard-action-card card-info" onclick="segregateWaste()">
+                                    <div class="action-card-icon"><i class="fas fa-microscope"></i></div>
                                     <div class="action-card-text">
-                                        <h4>Find Bin</h4>
-                                        <p>Locate nearest smart bin</p>
+                                        <h4>AI Segregate</h4>
+                                        <p>Run sorting algorithm</p>
                                     </div>
                                 </div>
-                                <div class="dashboard-action-card card-success" onclick="simulateInput('add')">
+                                <div class="dashboard-action-card card-success" onclick="showDashboardSection('add-bin')">
                                     <div class="action-card-icon"><i class="fas fa-plus-circle"></i></div>
                                     <div class="action-card-text">
-                                        <h4>Add Bin</h4>
-                                        <p>Register a new unit</p>
+                                        <h4>New Link</h4>
+                                        <p>Pair another STM32 unit</p>
                                     </div>
                                 </div>
                                 <div class="dashboard-action-card card-primary" onclick="simulateInput('export')">
-                                    <div class="action-card-icon"><i class="fas fa-file-export"></i></div>
+                                    <div class="action-card-icon"><i class="fas fa-database"></i></div>
                                     <div class="action-card-text">
-                                        <h4>Export Data</h4>
-                                        <p>Download monthly report</p>
+                                        <h4>Cloud Sync</h4>
+                                        <p>Export live metrics data</p>
                                     </div>
                                 </div>
+                            </div>
+
+                            <!-- INLINE ADD BIN FORM (NEW) -->
+                            <div class="inline-add-bin" style="margin-top: 30px; margin-bottom: 30px; padding: 25px; border: 1px solid #E5E7EB; border-radius: 12px; background: white; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+                                <h3 style="margin-bottom: 20px; font-size: 1.25rem; color: var(--text-dark); display: flex; align-items: center; gap: 10px;">
+                                    <i class="fas fa-plus-circle" style="color: var(--primary-color);"></i> Register New STM32 Unit
+                                </h3>
+                                <form onsubmit="handleNewBin(event)" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; align-items: end;">
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label style="font-size: 0.85rem; margin-bottom: 5px; opacity: 0.7;">Bin ID</label>
+                                        <input type="text" placeholder="e.g. #108" required id="inline-bin-id" style="width: 100%; border-color: #E5E7EB; background: #F9FAFB;">
+                                    </div>
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label style="font-size: 0.85rem; margin-bottom: 5px; opacity: 0.7;">Location</label>
+                                        <input type="text" placeholder="Enter location" required id="inline-bin-location" style="width: 100%; border-color: #E5E7EB; background: #F9FAFB;">
+                                    </div>
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label style="font-size: 0.85rem; margin-bottom: 5px; opacity: 0.7;">Waste Type</label>
+                                        <select id="inline-bin-type" style="width: 100%; height: 44px; border-color: #E5E7EB; background: #F9FAFB; border-radius: 8px; padding: 0 12px;">
+                                            <option value="Organic">Organic</option>
+                                            <option value="Recyclable">Recyclable</option>
+                                            <option value="Metal">Metal</option>
+                                            <option value="E-waste">E-waste</option>
+                                        </select>
+                                    </div>
+                                    <button class="btn btn-primary" type="submit" style="height: 44px; font-weight: 600;">Pair STM32 Unit</button>
+                                </form>
                             </div>
 
                             <!-- Recent Activity / Table -->
@@ -385,7 +432,6 @@
                                     </div>
                                 </div>
                                 <div class="table-container">
-                                    <!-- Reusing same table structure for now, populate with JS -->
                                     <table class="data-table">
                                         <thead>
                                             <tr>
@@ -402,6 +448,61 @@
                                         </tbody>
                                     </table>
                                 </div>
+                            </div>
+                        </div>
+
+                        <!-- SECTION: ALERTS (Dedicated View) -->
+                        <div id="dash-alerts" class="hidden">
+                            <div class="content-section">
+                                <div class="section-header-row">
+                                    <h3>Critical System Alerts</h3>
+                                    <button class="btn btn-sm btn-outline" onclick="clearNotifications()">Clear
+                                        All</button>
+                                </div>
+                                <div id="full-alerts-list" class="alerts-grid">
+                                    <!-- Populated by JS -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SECTION: ADD BIN (Dedicated View) -->
+                        <div id="dash-add-bin" class="hidden">
+                            <div class="settings-card" style="max-width: 600px; margin: 40px auto; padding: 40px;">
+                                <h2 style="margin-bottom: 20px; color: var(--text-dark);"><i class="fas fa-plus-circle"
+                                        style="color: var(--primary-color);"></i> Register New Smart Bin</h2>
+                                <p style="color: var(--text-light); margin-bottom: 30px;">Initialize a new STM32 sensor
+                                    and register it to the cloud network.</p>
+                                <form onsubmit="handleNewBin(event)">
+                                    <div class="form-group" style="margin-bottom: 20px;">
+                                        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Bin ID /
+                                            Unit #</label>
+                                        <input type="text" placeholder="e.g. #204" required id="new-bin-id"
+                                            style="width: 100%; padding: 12px; border: 1px solid #E5E7EB; border-radius: 8px;">
+                                    </div>
+                                    <div class="form-group" style="margin-bottom: 20px;">
+                                        <label
+                                            style="display: block; margin-bottom: 8px; font-weight: 500;">Installation
+                                            Location</label>
+                                        <input type="text" placeholder="e.g. Waterfront Park" required
+                                            id="new-bin-location"
+                                            style="width: 100%; padding: 12px; border: 1px solid #E5E7EB; border-radius: 8px;">
+                                    </div>
+                                    <div class="form-group" style="margin-bottom: 30px;">
+                                        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Assigned
+                                            Waste Category</label>
+                                        <select id="new-bin-type"
+                                            style="width: 100%; padding: 12px; border: 1px solid #E5E7EB; border-radius: 8px; background: white;">
+                                            <option value="Organic">Organic / Wet</option>
+                                            <option value="Recyclable">Recyclable / Dry</option>
+                                            <option value="Metal">Industrial Metal</option>
+                                            <option value="E-waste">Electronics / E-waste</option>
+                                            <option value="Hazardous">Hazardous Materials</option>
+                                        </select>
+                                    </div>
+                                    <button class="btn btn-primary" type="submit"
+                                        style="width: 100%; padding: 14px; font-size: 1.1rem;">Initialize STM32 & Pair
+                                        Bin</button>
+                                </form>
                             </div>
                         </div>
 
