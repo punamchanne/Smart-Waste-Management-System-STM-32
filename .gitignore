@@ -1,0 +1,11 @@
+# Large Datasets
+dataset/archive*/
+dataset/archive/
+
+# Python Cache
+__pycache__/
+*.pyc
+
+# OS Files
+.DS_Store
+Thumbs.db

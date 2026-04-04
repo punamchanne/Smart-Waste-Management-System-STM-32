@@ -244,16 +244,12 @@
                 </div>
                 <nav class="sidebar-menu">
                     <ul>
-    <li class="active"><a href="#" onclick="showDashboardSection('overview')"><i
-                                    class="fas fa-th-large"></i> Overview</a></li>
-                        <li><a href="#" onclick="showDashboardSection('add-bin')"><i class="fas fa-plus-circle"></i>
-                                Add Bin</a></li>
-                        <li><a href="#" onclick="showDashboardSection('bins')"><i class="fas fa-dumpster"></i> Bin
-                                Status</a></li>
-                        <li><a href="#" onclick="showDashboardSection('alerts')"><i class="fas fa-bell"></i>
-                                Alerts</a></li>
-                        <li><a href="#" onclick="showDashboardSection('analytics')"><i class="fas fa-chart-bar"></i>
-                                Analytics</a></li>
+                        <li><a href="#" onclick="showDashboardSection('overview')"><i class="fas fa-th-large"></i> Overview</a></li>
+                        <li><a href="#" onclick="showDashboardSection('add-bin')"><i class="fas fa-plus-circle"></i> Add Bin</a></li>
+                        <li><a href="#" onclick="showDashboardSection('bins')"><i class="fas fa-chart-line"></i> Bin Status</a></li>
+                        <li><a href="#" onclick="showDashboardSection('ai-detection')"><i class="fas fa-robot"></i> AI Detection</a></li>
+                        <li><a href="#" onclick="showDashboardSection('alerts')"><i class="fas fa-exclamation-triangle"></i> Alerts</a></li>
+                        <li><a href="#" onclick="showDashboardSection('analytics')"><i class="fas fa-chart-bar"></i> Analytics</a></li>
                     </ul>
                     <div class="sidebar-footer">
                         <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
@@ -416,6 +412,90 @@
                             </div>
                         </div>
 
+                        <!-- SECTION: AI DETECTION -->
+                        <div id="dash-ai-detection" class="dashboard-section hidden">
+                            <div class="section-header">
+                                <h2>AI Real-Time Detection</h2>
+                                <p>Analyze waste items using your camera or by uploading photos (94% Acc Model)</p>
+                            </div>
+
+                            <div class="ai-input-grid">
+                                <!-- Camera Side -->
+                                <div class="ai-card">
+                                    <div class="ai-card-header">
+                                        <i class="fas fa-camera"></i>
+                                        <h3>Live Camera Feed</h3>
+                                    </div>
+                                    <div class="ai-camera-container">
+                                        <video id="webcam" autoplay playsinline></video>
+                                        <canvas id="snapshot" style="display:none;"></canvas>
+                                        <div id="camera-overlay" class="camera-overlay">
+                                            <div class="scanning-line"></div>
+                                        </div>
+                                    </div>
+                                    <div class="ai-controls" style="margin-bottom: 15px;">
+                                        <button class="btn-primary" onclick="startCamera()">Start Camera</button>
+                                        <button class="btn-secondary" onclick="captureAndAnalyze()">Capture & Analyze</button>
+                                    </div>
+                                    <!-- Result box specifically for camera -->
+                                    <div id="camera-result-display" class="ai-result-box" style="display:none; background: #F3F4F6; margin-top: 20px; padding: 20px; border-radius: 12px; border-left: 5px solid #10B981;">
+                                        <div class="result-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                                            <span class="badge" id="cam-res-label" style="font-size: 1.1rem; padding: 8px 15px;">DETECTING...</span>
+                                            <span id="cam-res-conf" style="font-weight: 700; font-size: 1.2rem; color: #065F46;">98% Confidence</span>
+                                        </div>
+                                        <p id="cam-res-desc" style="font-size: 0.95rem; color: #4B5563; margin-bottom: 15px;">AI Analysis Complete.</p>
+                                        <button class="btn-sm btn-success" style="padding: 10px 20px; border-radius: 6px; cursor: pointer;" onclick="segregateWasteFromAI('camera')">Sort This Item</button>
+                                    </div>
+                                </div>
+
+                                <!-- Upload Side -->
+                                <div class="ai-card">
+                                    <div class="ai-card-header">
+                                        <i class="fas fa-upload"></i>
+                                        <h3>Upload Photo</h3>
+                                    </div>
+                                    <div class="upload-zone" id="drop-zone" onclick="document.getElementById('file-input').click()">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <p>Click to upload or drag & drop</p>
+                                        <input type="file" id="file-input" hidden accept="image/*" onchange="handleFileUpload(event)">
+                                        <img id="upload-preview" class="upload-preview" style="display:none;">
+                                    </div>
+                                    <!-- Result box specifically for upload -->
+                                    <div id="upload-result-display" class="ai-result-box" style="display:none;">
+                                        <div class="result-header">
+                                            <span class="badge" id="up-res-label">DETECTING...</span>
+                                            <span id="up-res-conf">98% Confidence</span>
+                                        </div>
+                                        <p id="up-res-desc">Processing via MobileNetV2...</p>
+                                        <button class="btn-sm btn-success" onclick="segregateWasteFromAI('upload')">Sort This Item</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- NEW: AI DETECTION HISTORY FROM MONGODB -->
+                            <div class="content-section" style="margin-top: 30px;">
+                                <div class="section-header-row">
+                                    <h3><i class="fas fa-history"></i> AI Detection History (MongoDB)</h3>
+                                    <button class="btn btn-sm btn-outline" onclick="fetchAIHistory()">Refresh Data</button>
+                                </div>
+                                <div class="table-container">
+                                    <table class="data-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Timestamp</th>
+                                                <th>Detected Waste</th>
+                                                <th>Accuracy %</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="ai-history-body">
+                                            <!-- Data from MongoDB will be injected here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
                         <!-- SECTION: BINS (Full Page) -->
                         <div id="dash-bins" class="hidden">
                             <div class="content-section">
@@ -492,11 +572,11 @@
                                             Waste Category</label>
                                         <select id="new-bin-type"
                                             style="width: 100%; padding: 12px; border: 1px solid #E5E7EB; border-radius: 8px; background: white;">
-                                            <option value="Organic">Organic / Wet</option>
-                                            <option value="Recyclable">Recyclable / Dry</option>
-                                            <option value="Metal">Industrial Metal</option>
-                                            <option value="E-waste">Electronics / E-waste</option>
-                                            <option value="Hazardous">Hazardous Materials</option>
+                                            <option value="Dry">1. Dry Waste</option>
+                                            <option value="Wet">2. Wet Waste</option>
+                                            <option value="E-waste">3. E-waste</option>
+                                            <option value="Recyclable">4. Recyclable</option>
+                                            <option value="Other">5. Other</option>
                                         </select>
                                     </div>
                                     <button class="btn btn-primary" type="submit"
@@ -797,6 +877,8 @@
 
     </main>
 
+    <!-- AI & Dashboard Engines -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.10.0/dist/tf.min.js"></script>
     <script src="script.js"></script>
 </body>
 

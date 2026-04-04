@@ -1,0 +1,10 @@
+pymongo
+python-dotenv
+flask
+flask-cors
+tensorflow>=2.15.0
+numpy
+pillow
+scikit-learn
+matplotlib
+seaborn
